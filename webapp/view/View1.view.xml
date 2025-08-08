@@ -1,0 +1,425 @@
+<mvc:View controllerName="ZHR_PROM_TOOL.controller.View1" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+	xmlns:fa="sap.f" xmlns:xf="sap.f" xmlns:ui="sap.ui.table" xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:mc="sap.suite.ui.microchart">
+	<App>
+		<xf:DynamicPage headerExpanded="true" toggleHeaderOnTitleClick="true" showFooter="true">
+			<!-- DynamicPage Title -->
+			<xf:title>
+				<xf:DynamicPageTitle>
+					<xf:heading>
+						<uxap:ObjectPageHeader objectTitle="{local>/CurrentUserSet/Ename}" objectSubtitle="{local>/CurrentUserSet/Pernr}"
+							objectImageURI="{parts: [{path:'local>/showEmployeePicture'},{path: 'local>/EmployeePictureSet/__metadata/media_src'}], formatter:'.formatter._formatImageURL'}"
+							objectImageShape="Circle" isObjectIconAlwaysVisible="true" isObjectTitleAlwaysVisible="true" isObjectSubtitleAlwaysVisible="true"
+							isActionAreaAlwaysVisible="true"></uxap:ObjectPageHeader>
+					</xf:heading>
+				</xf:DynamicPageTitle>
+			</xf:title>
+			<!-- DynamicPage Header -->
+			<xf:header>
+				<xf:DynamicPageHeader pinnable="true">
+					<HBox justifyContent="SpaceBetween">
+						<VBox>
+							<ObjectAttribute text="{local>/CurrentUserSet/Plstx}" title="{i18n>Header_OccupationTitle}"/>
+							<ObjectAttribute text="{local>/CurrentUserSet/Orgtx}" title="{i18n>Header_DepartmentTitle}"/>
+						</VBox>
+						<Button text="{i18n>Header_Export}" icon="sap-icon://download" press=".onOpenExportDialog"/>
+					</HBox>
+				</xf:DynamicPageHeader>
+			</xf:header>
+			<xf:content>
+				<VBox>
+					<FlexBox alignItems="Start">
+						<f:Form editable="false" class="sapUiMediumMargin" width="25rem" visible="{= ${local>/action} === 'manage'}">
+							<f:layout>
+								<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+									emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+							</f:layout>
+							<f:formContainers>
+								<f:FormContainer>
+									<f:formElements>
+										<f:FormElement label="{i18n>Frag_ColumnText_Status}">
+											<f:fields>
+												<Select editable="false" forceSelection="false" selectedKey="{local>/Status}"
+													items="{ path: 'local>/FixValListSet', filters: [{ path: 'FixValName', operator: 'EQ', value1: 'STATU' }] }" class="selectClass">
+													<core:Item key="{local>Id}" text="{local>Value}"/>
+												</Select>
+											</f:fields>
+										</f:FormElement>
+										<f:FormElement label="{i18n>Sec1_LabelText_HMComment}">
+											<f:fields>
+												<Text text="{local>/HighManagerComment}" class="approvedSecClass"/>
+											</f:fields>
+										</f:FormElement>
+										<f:FormElement label="{i18n>Sec1_LabelText_PDCComment}" visible="false">
+											<f:fields>
+												<Text text="{local>/PdcComment}" class="approvedSecClass"/>
+											</f:fields>
+										</f:FormElement>
+									</f:formElements>
+								</f:FormContainer>
+							</f:formContainers>
+						</f:Form>
+						<VBox visible="{= ${local>/action} === 'fpdc' || ${local>/action} === 'mpdc'}">
+							<f:Form editable="false" class="sapUiMediumMarginBegin sapUiMediumMarginTop" width="25rem">
+								<f:layout>
+									<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+										emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+								</f:layout>
+								<f:formContainers>
+									<f:FormContainer>
+										<f:formElements>
+											<f:FormElement label="{i18n>Frag_ColumnText_DepartmentName}">
+												<f:fields>
+													<Text text="{local>/Stext}" class="approvedSecClass"/>
+												</f:fields>
+											</f:FormElement>
+											<f:FormElement label="{i18n>Frag_ColumnText_ManagerName}">
+												<f:fields>
+													<Text text="{local>/ManagerName}" class="approvedSecClass"/>
+												</f:fields>
+											</f:FormElement>
+										</f:formElements>
+									</f:FormContainer>
+								</f:formContainers>
+							</f:Form>
+							<Button icon="sap-icon://user-settings" tooltip="{i18n>tooltip_user_settings}" class="sapUiLargeMarginBegin" press="onUserSettingsPress"/>
+						</VBox>
+						<GenericTile header="Promotion" frameType="OneByOne" press=".onViewChart" class="sapUiMediumMargin" width="12rem">
+							<tileContent>
+								<TileContent>
+									<content>
+										<mc:HarveyBallMicroChart size="Large" alignContent="Center" total="100" totalScale="" showTotal="false">
+											<mc:items>
+												<mc:HarveyBallMicroChartItem fraction="{local>/promPercentage}" color="{= ${local>/promPercentage} > 15 ? 'Error' : 'Good'}"
+													fractionScale="%"/>
+											</mc:items>
+										</mc:HarveyBallMicroChart>
+									</content>
+								</TileContent>
+							</tileContent>
+						</GenericTile>
+						<VBox>
+							<Table items="{local>/PieChartSet}" width="25rem" class="sapUiMediumMargin">
+								<columns>
+									<Column>
+										<Text wrapping="true" text="{i18n>Frag_LabelText_Items}"/>
+									</Column>
+									<Column>
+										<Text wrapping="true" text="{i18n>Frag_LabelText_Number}"/>
+										<footer>
+											<Text wrapping="true" text="{local>/totalWorkforce}"/>
+										</footer>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem>
+										<cells>
+											<Text text="{local>Items}"/>
+											<Text text="{local>Number}"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+							<ObjectStatus class="sapUiMediumMarginBeginEnd" text="{i18n>Promotion_Warning_Message}" state="Warning" icon="sap-icon://alert"
+								visible="{= ${local>/promPercentage} > 15}"/>
+						</VBox>
+					</FlexBox>
+					<VBox class="sapUiMediumMargin">
+						<OverflowToolbar>
+							<content>
+								<Title text="{i18n>Sec1_TableTitle_PromotionsByGrade}" level="H2"/>
+								<ToolbarSpacer/>
+								<Button tooltip="{i18n>Tooltip_View_Table}" icon="sap-icon://table-column" press=".onViewPromotionByDept"
+									visible="{= ${local>/action} === 'mpdc'}"/>
+								<Switch state="false" customTextOn="{i18n>Button_Text_Show}" customTextOff="{i18n>Button_Text_Hide}" change="onShowHidePdcTable"
+									class="showHideBtnCls" visible="{= ${local>/action} === 'fpdc' || ${local>/action} === 'mpdc'}"/>
+							</content>
+						</OverflowToolbar>
+						<Table id="idPromotionByGrade" columns="{local>/PromotionByGradeSet}" class="sapUiMediumMarginBottom">
+							<!--<headerToolbar></headerToolbar>-->
+							<columns>
+								<Column>
+									<Text wrapping="true" text="{local>Items}"/>
+								</Column>
+							</columns>
+						</Table>
+					</VBox>
+					<ui:TreeTable id="idPromotionTable" rows="{path:'local>/PromotionListSet', parameters: {arrayNames:['PromotionListSet']}}"
+						enableSelectAll="false" ariaLabelledBy="title" selectionMode="None" visible="{= ${local>/action} === 'manage'}">
+						<ui:columns>
+							<ui:Column width="9rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_PersonnelNumber}"/>
+								<ui:template>
+									<ObjectStatus text="{local>Pernr}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass" tooltip="{local>Pernr}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column>
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_Name_LastName}"/>
+								<ui:template>
+									<ObjectStatus text="{local>Ename}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass" tooltip="{local>Ename}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="5rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_PositionCode}"/>
+								<ui:template>
+									<ObjectStatus text="{local>Plans}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass" tooltip="{local>Plans}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column>
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_JobCode}"/>
+								<ui:template>
+									<ObjectStatus text="{local>JobCode}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass"
+										tooltip="{local>JobCode}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column>
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_PositionName}"/>
+								<ui:template>
+									<ObjectStatus text="{local>PlansText}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass"
+										tooltip="{local>PlansText}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="3rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_CurrentPSG}"/>
+								<ui:template>
+									<ObjectStatus text="{local>Psg}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass" tooltip="{local>Psg}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="6rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_PrevPSGDate}"/>
+								<ui:template>
+									<ObjectStatus text="{path: 'local>LastPsgChangeDate', formatter: '.formatter.formatDate'} "
+										state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass"
+										tooltip="{path: 'local>LastPsgChangeDate', formatter: '.formatter.formatDate'} "/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="4rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_CurrentCO}"/>
+								<ui:template>
+									<ObjectStatus text="{local>Co}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass" tooltip="{local>Co}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="3rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_MaxPositionPSG}"/>
+								<ui:template>
+									<ObjectStatus text="{local>MaxPsg}" state="{= ${local>IsDependent} ? 'None' : 'Information'}" class="mainRowClass" tooltip="{local>MaxPsg}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="7rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_Promote}"/>
+								<ui:template>
+									<VBox>
+										<Select forceSelection="false" selectedKey="{local>Decision}"
+											items="{ path: 'local>/FixValListSet', filters: [{ path: 'FixValName', operator: 'EQ', value1: 'DECIS' }] }" class="selectClass"
+											enabled="{local>IsDecisionEditable}" change=".onDecisionChange" visible="{local>IsDependent}">
+											<core:Item key="{local>Id}" text="{local>Value}"/>
+										</Select>
+										<Select forceSelection="false" selectedKey="{local>Decision}"
+											items="{ path: 'local>/FixValListSet', filters: [{ path: 'FixValName', operator: 'EQ', value1: 'DECIS' }] }"
+											class="selectClass childRowClass" enabled="{local>IsDecisionEditable}" change=".onDecisionChange" visible="{= !${local>IsDependent}}">
+											<core:Item key="{local>Id}" text="{local>Value}"/>
+										</Select>
+									</VBox>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="4rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_Justification}"/>
+								<ui:template>
+									<VBox>
+										<Button icon="sap-icon://edit" tooltip="{i18n>Sec1_Tooltip_Edit}" press="onJustificationPressed"
+											visible="{= ${local>IsJustificationEditable} &amp;&amp; !${local>Justification}}"/>
+										<Link text="{local>Justification}" press="onJustificationPressed"
+											visible="{= !${local>IsJustificationEditable} || ${local>Justification} !== ''}"/>
+									</VBox>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="3rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_NewPSG}"/>
+								<ui:template>
+									<ObjectStatus text="{local>PlannedPsg}" visible="{= ${local>Decision} === 'Y'}" state="{= ${local>IsDependent} ? 'None' : 'Information'}"
+										class="mainRowClass" tooltip="{local>PlannedPsg}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column>
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_Action}"/>
+								<ui:template>
+									<HBox justifyContent="SpaceBetween">
+										<Button icon="sap-icon://accept" tooltip="{i18n>Sec1_Tooltip_Approve}" press="onActionPressed" type="Accept" custom:decision="01"
+											visible="{= ${local>AllowedActions} === 'HMNGR'}"/>
+										<Button icon="sap-icon://decline" tooltip="{i18n>Sec1_Tooltip_SendBack}" press="onActionPressed" type="Reject" custom:decision="02"
+											visible="{= ${local>AllowedActions} === 'HMNGR'}"/>
+										<Button icon="sap-icon://lateness" tooltip="{i18n>Sec1_Tooltip_Wait}" type="Emphasized" visible="{= ${local>AllowedActions} === 'WAIT'}"/>
+									</HBox>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="4rem">
+								<Text wrapping="true" text="{i18n>Sec1_ColumnText_Alert}"/>
+								<ui:template>
+									<Button icon="sap-icon://alert" tooltip="{i18n>Sec1_Tooltip_Warning}"
+										visible="{= ${local>IsException} &amp;&amp; ${local>Decision} === 'Y'}"/>
+								</ui:template>
+							</ui:Column>
+						</ui:columns>
+					</ui:TreeTable>
+						
+					<ui:Table id="idPdcPromotionsTable" rows="{local>/PdcListSet}" ariaLabelledBy="title" enableSelectAll="false" selectionMode="None"
+						visible="{= ${local>/action} === 'fpdc' || ${local>/action} === 'mpdc'}" sort="handlePdcSort">
+						<ui:extension>
+							<OverflowToolbar style="Clear">
+								<Title id="title" text="{i18n>Sec1_TabTitle}"/>
+								<ToolbarSpacer/>
+								<VBox id="idVBoxf">
+		<FacetFilter
+			id="idFacetFilter"
+			type="Simple"
+			showPersonalization="true"
+			showPopoverOKButton="true"
+			showReset="false"
+			reset="handleFacetFilterReset"
+			confirm="handleConfirm"
+			lists="{ofacetModel>/lItems}">
+				<FacetFilterList
+				active="false"
+					title="{ofacetModel>Title}"
+					key="{ofacetModel>Key}"
+					mode="MultiSelect"
+					items="{ofacetModel>Items}" >
+						<FacetFilterItem
+							text="{ofacetModel>Text}"
+							key="{ofacetModel>key}" />
+				</FacetFilterList>
+		</FacetFilter>
+
+		<!-- A demo table will be appended here -->
+	</VBox>
+								<Button icon="sap-icon://decline" tooltip="Clear all filters" press="clearAllFilters"/>
+								<ToolbarSeparator/>
+								<SearchField id="searchField" value="{local>/globalFilter}" placeholder="{i18n>searchFieldPlaceholder}" liveChange="onSearchPdc"
+									width="15rem" tooltip="Search Employee Id, Employee Name"/>
+							</OverflowToolbar>
+						</ui:extension>
+						<ui:columns>
+							<ui:Column width="6rem" filterProperty="Pernr" sortProperty="Pernr">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_PersonnelNumber}"/>
+								<ui:template>
+									<Text text="{local>Pernr}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="Ename" sortProperty="Ename">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_Name_LastName}"/>
+								<ui:template>
+									<Text text="{local>Ename}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="Orgtx" sortProperty="Orgtx" visible="{= ${local>/action} === 'mpdc'}">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_Name_DepartmentName}"/>
+								<ui:template>
+									<Text text="{local>Orgtx}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="JobCode" sortProperty="JobCode">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_JobCode}"/>
+								<ui:template>
+									<Text text="{local>JobCode}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="PlansText" sortProperty="PlansText">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_PositionName}"/>
+								<ui:template>
+									<Text text="{local>PlansText}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="3rem" filterProperty="Psg" sortProperty="Psg">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_CurrentPSG}"/>
+								<ui:template>
+									<Text text="{local>Psg}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="6rem" filterProperty="LastPsgChangeDate" sortProperty="LastPsgChangeDate">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_PrevPSGDate}"/>
+								<ui:template>
+									<Text text="{path: 'local>LastPsgChangeDate', formatter: '.formatter.formatDate'}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="4rem" filterProperty="Co" sortProperty="Co">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_CurrentCO}"/>
+								<ui:template>
+									<Text text="{local>Co}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="3rem" filterProperty="MaxPsg" sortProperty="MaxPsg">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_MaxPositionPSG}"/>
+								<ui:template>
+									<Text text="{local>MaxPsg}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="Manager" sortProperty="Manager">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_ManagerId}"/>
+								<ui:template>
+									<Text text="{local>Manager}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="Lsnam" sortProperty="Lsnam">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_ManagerName}"/>
+								<ui:template>
+									<Text text="{local>Lsnam}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="7rem" filterProperty="Decision" sortProperty="Decision">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_Promote}"/>
+								<ui:template>
+									<Select forceSelection="false" selectedKey="{local>Decision}"
+										items="{ path: 'local>/FixValListSet', filters: [{ path: 'FixValName', operator: 'EQ', value1: 'DECIS' }] }" class="selectClass"
+										enabled="{local>IsDecisionEditable}" change=".onDecisionChange">
+										<core:Item key="{local>Id}" text="{local>Value}"/>
+									</Select>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="Justification" sortProperty="Justification">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_Justification}"/>
+								<ui:template>
+									<VBox>
+										<Link text="{local>Justification}" press="onJustificationPressed" visible="{= ${local>Justification} !== ''}"/>
+									</VBox>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="3rem" filterProperty="PlannedPsg" sortProperty="PlannedPsg">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_NewPSG}"/>
+								<ui:template>
+									<Text text="{local>PlannedPsg}" visible="{= ${local>Decision} === 'Y'}"/>
+								</ui:template>
+							</ui:Column>
+							<ui:Column filterProperty="PdcComment" sortProperty="PdcComment">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_PdcComment}"/>
+								<ui:template>
+									<VBox>
+										<Button icon="sap-icon://edit" tooltip="{i18n>Sec1_Tooltip_Edit}" press="onPdcCommentPressed"
+											visible="{= ${local>IsPdcCommentEditable} &amp;&amp; !${local>PdcComment}}"/>
+										<Link text="{local>PdcComment}" press="onPdcCommentPressed" visible="{= !${local>IsPdcCommentEditable} || ${local>PdcComment} !== ''}"/>
+									</VBox>
+								</ui:template>
+							</ui:Column>
+							<ui:Column width="4rem" visible="{= ${local>/action} === 'fpdc'}">
+								<Label wrapping="true" text="{i18n>Sec1_ColumnText_Alert}"/>
+								<ui:template>
+									<Button icon="sap-icon://alert" tooltip="{i18n>Sec1_Tooltip_Warning}"
+										visible="{= ${local>IsException} &amp;&amp; ${local>Decision} === 'Y'}"/>
+								</ui:template>
+							</ui:Column>
+						</ui:columns>
+					</ui:Table>
+				</VBox>
+			</xf:content>
+			<!-- DynamicPage Footer -->
+			<xf:footer>
+				<Toolbar design="Transparent">
+					<ToolbarSpacer/>
+					<Button width="10rem" text="{i18n>SaveAsDraft}" press=".onSaveAsDraft" custom:decision="03" visible="{= ${local>/action} === 'manage' }" />
+					<Button id="btnIdSubmit" type="Accept" width="10rem" text="{i18n>Submit}" press=".onSubmit" custom:decision="00" visible="{ parts: [{path: 'local>/PdcListSet'}, {path: 'local>/PromotionListSet'}],formatter: '.formatter.submitVisible' }"/>
+				</Toolbar>
+			</xf:footer>
+		</xf:DynamicPage>
+	</App>
+</mvc:View>

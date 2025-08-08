@@ -1,0 +1,59 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>Frag_Title_PDC_Settings}" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core"
+		contentHeight="60%" contentWidth="35%">
+		<VBox class="sapUiResponsiveMargin">
+			<f:Form editable="false">
+				<f:layout>
+					<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+						emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer title="{i18n>Frag_Title_Emp_List_Settings}">
+						<f:formElements>
+							<!--<f:FormElement>
+								<RadioButtonGroup select="onManagerSelect">
+									<RadioButton text="{i18n>Frag_Radio_HRBP}" selected="{= !${local>/UserParamsSet/IsListManager}}"/>
+									<RadioButton text="{i18n>Frag_Radio_Manager}" selected="{local>/UserParamsSet/IsListManager}"/>
+								</RadioButtonGroup>
+							</f:FormElement>
+							<f:FormElement>
+								<f:fields>
+									<CheckBox text="{i18n>WithB2B}" selected="{local>/UserParamsSet/IsListB2B}" enabled="{local>/UserParamsSet/IsListManager}"/>
+								</f:fields>
+							</f:FormElement>-->
+							<f:FormElement>
+								<f:fields>
+									<HBox>
+										<Switch type="AcceptReject" state="{local>/UserParamsSet/IsListShowNo}"/>
+										<Label text="{i18n>Frag_Show_non_promoted_employees}" class="sapUiTinyMargin"/>
+									</HBox>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+					<f:FormContainer title="{i18n>Frag_Title_Report_Settings}">
+						<f:formElements>
+							<f:FormElement>
+								<RadioButtonGroup select="onReportSelect">
+									<RadioButton text="{i18n>Frag_Radio_HRBP}" selected="{= !${local>/UserParamsSet/IsReportManager}}"/>
+									<RadioButton text="{i18n>Frag_Radio_Manager}" selected="{local>/UserParamsSet/IsReportManager}"/>
+								</RadioButtonGroup>
+							</f:FormElement>
+							<f:FormElement>
+								<f:fields>
+									<CheckBox text="{i18n>WithB2B}" selected="{local>/UserParamsSet/IsReportB2B}" enabled="{local>/UserParamsSet/IsReportManager}"/>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</VBox>
+		<beginButton>
+			<Button text="{i18n>Frag_ButtonText_Okay}" type="Emphasized" press="onSubmitUserSettings"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>Frag_ButtonText_Cancel}" press="onUserSettingsDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,61 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:viz="sap.viz.ui5.controls"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" xmlns:viz.data="sap.viz.ui5.data" xmlns:layout="sap.ui.layout">
+	<Dialog title="Promotions Chart" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core" contentHeight="30%"
+		contentWidth="35%">
+		<layout:FixFlex minFlexSize="250">
+			<!--<layout:fixContent>
+				<Panel width="auto">
+					<content>
+						<VBox class="sapUiResponsiveMargin">
+							<Table items="{local>/PieChartSet}">
+								<columns>
+									<Column>
+										<Text wrapping="true" text="{i18n>Frag_LabelText_Items}"/>
+									</Column>
+									<Column>
+										<Text wrapping="true" text="{i18n>Frag_LabelText_Number}"/>
+										<footer>
+											<Text wrapping="true" text="{local>/totalWorkforce}"/>
+										</footer>
+									</Column>
+								</columns>
+								<items>
+									<ColumnListItem>
+										<cells>
+											<Text text="{local>Items}"/>
+											<Text text="{local>Number}"/>
+										</cells>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</VBox>
+					</content>
+				</Panel>
+			</layout:fixContent>-->
+			<layout:flexContent>
+				<viz:Popover></viz:Popover>
+				<viz:VizFrame xmlns="sap.viz" uiConfig="{applicationSet:'fiori'}" vizType="pie" height='100%' width="100%"
+					vizProperties="{title: {text: 'Promotions Chart', visible: false},plotArea: { dataLabel: {visible: true}}}">
+					<!--{title: {text: 'Promotions Chart', visible: false},plotArea: {drawingEffect: 'glossy', dataLabel: {visible: true}}}-->
+					<viz:dataset>
+						<viz.data:FlattenedDataset data="{local>/PieChartSet}">
+							<viz.data:dimensions>
+								<viz.data:DimensionDefinition name="Items" value="{path : 'local>Items'}"/>
+							</viz.data:dimensions>
+							<viz.data:measures>
+								<viz.data:MeasureDefinition name="Number" value="{path : 'local>Number'}"/>
+							</viz.data:measures>
+						</viz.data:FlattenedDataset>
+					</viz:dataset>
+					<viz:feeds>
+						<viz.feeds:FeedItem uid="size" type="Measure" values="Number"/>
+						<viz.feeds:FeedItem uid="color" type="Dimension" values="Items"/>
+					</viz:feeds>
+				</viz:VizFrame>
+			</layout:flexContent>
+		</layout:FixFlex>
+		<endButton>
+			<Button text="{i18n>Frag_ButtonText_Okay}" press="onCloseChartDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

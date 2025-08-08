@@ -1,0 +1,120 @@
+{
+    "_version": "1.7.0",
+    "sap.app": {
+        "id": "ZHR_PROM_TOOL",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "ui5template.basicSAPUI5ApplicationProject",
+            "version": "1.40.12",
+            "toolsId": "61ecc286-7917-4284-9677-8e08abb7c12d"
+        },
+        "dataSources": {
+            "main": {
+                "uri": "/sap/opu/odata/sap/ZESS028_PROMOTION_TOOL_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "rotationSch": {
+                "uri": "/sap/opu/odata/sap/ZHR_ESS020_ROTATION_SCHEDULE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            },
+            "myProfile": {
+                "uri": "/sap/opu/odata/sap/HCMFAB_MYPROFILE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        },
+        "supportedThemes": [
+            "sap_hcb",
+            "sap_belize"
+        ]
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "ZHR_PROM_TOOL.view.View1",
+            "type": "XML"
+        },
+        "dependencies": {
+            "minUI5Version": "1.30.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {},
+                "sap.ushell": {},
+                "sap.collaboration": {},
+                "sap.ui.comp": {},
+                "sap.uxap": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "ZHR_PROM_TOOL.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "main",
+                "preload": true
+            },
+            "local": {
+                "type": "sap.ui.model.json.JSONModel"
+            },
+            "mRotationSch": {
+                "dataSource": "rotationSch",
+                "preload": true
+            },
+            "mMyProfile": {
+                "dataSource": "myProfile",
+                "preload": true
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        }
+    },
+    "sap.platform.abap": {
+        "uri": "/sap/bc/ui5_ui5/sap/zhr_prom_tool",
+        "_version": "1.1.0"
+    }
+}

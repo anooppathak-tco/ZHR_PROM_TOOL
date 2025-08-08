@@ -1,0 +1,48 @@
+/* Enter your custom styles here */
+
+.selectClass.sapMSlt>.sapMSltLabel {
+    text-overflow: clip !important;
+}
+
+.approvedSecClass.sapMText {
+    display: inline-block;
+    box-sizing: border-box;
+    white-space: pre-line;
+    word-wrap: break-word;
+    cursor: text;
+    font-size: 0.875rem;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    line-height: normal;
+    color: #333333;
+    font-weight: bold !important;
+}
+
+.sapSuiteHBMCBackgroundCircle {
+    fill: #cacfb1 !important;
+    /*#c3e54b !important;*/
+}
+
+.childRow .sapUiTableContentRow {
+    position: relative;
+    background-color: #b6e9a480 !important;
+}
+
+.childRowClass.sapMSlt > .sapMSltLabel {
+    color: #000000 !important;
+}
+
+.mainRowClass.sapMObjStatusInformation .sapMObjStatusText,
+.sapMObjStatusInformation .sapMObjStatusIcon {
+    color: #000000 !important;
+}
+
+
+.showHideBtnCls .sapMSwtText {
+    font-size: 0.5rem !important;
+}
+
+/*.headerClass .sapMListTbl .sapMText, .sapMListTbl .sapMLabel {
+    font-size: 0.875rem;
+    color: #333333;
+    font-weight: bold !important;
+}*/

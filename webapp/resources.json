@@ -1,0 +1,88 @@
+{
+    "resources": [
+        {
+            "name": ".project.json"
+        },
+        {
+            "name": "model/models.js"
+        },
+        {
+            "name": "model/formatter.js"
+        },
+        {
+            "name": "index.html"
+        },
+        {
+            "name": "css/style.css"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "controller/View1.controller.js"
+        },
+        {
+            "name": "view/View1.view.xml"
+        },
+        {
+            "name": "view/fragments/PromotionChart.fragment.xml"
+        },
+        {
+            "name": "view/fragments/PdcComment.fragment.xml"
+        },
+        {
+            "name": "view/fragments/PromotionYearSelection.fragment.xml"
+        },
+        {
+            "name": "view/fragments/HMComment.fragment.xml"
+        },
+        {
+            "name": "view/fragments/ExportExcel.fragment.xml"
+        },
+        {
+            "name": "view/fragments/PromotionByDept.fragment.xml"
+        },
+        {
+            "name": "view/fragments/Justification.fragment.xml"
+        },
+        {
+            "name": "view/fragments/PdcSelection.fragment.xml"
+        },
+        {
+            "name": "view/fragments/UserSettings.fragment.xml"
+        },
+        {
+            "name": "resources.json",
+            "merged": true
+        },
+        {
+            "name": ".user.project.json"
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "i18n/i18n_en.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "i18n/i18n_ru.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "i18n/i18n_kk.properties",
+            "raw": "i18n/i18n.properties"
+        }
+    ]
+}

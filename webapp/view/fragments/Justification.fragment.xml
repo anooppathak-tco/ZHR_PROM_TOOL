@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>Sec1_ColumnText_Justification}" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core" contentHeight="40%"
+		contentWidth="35%">
+		<VBox class="sapUiResponsiveMargin">
+			<TextArea width="100%" height="18rem" value="{local>/JustificationSet/Justification}" editable="{local>/JustificationSet/IsJustificationEditable}" maxLength="1000"/>
+		</VBox>
+		<endButton>
+			<Button text="{i18n>Frag_ButtonText_Okay}" press="onCloseJustificationDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

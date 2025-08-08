@@ -1,0 +1,48 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>Frag_Title_Selection}" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core" contentHeight="40%"
+		contentWidth="50%">
+		<VBox class="sapUiResponsiveMargin">
+    			
+    		
+			<Table id="idPromotionYearSel" items="{local>/ControlRecordSet}"  mode="SingleSelectLeft">
+				
+		<headerToolbar>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<CheckBox id="promYear" text="{i18n>PromotionYearCycle}" select="onPromoYearChange"/>
+			</OverflowToolbar>
+		</headerToolbar>
+				<columns>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_Year}"/>
+					</Column>
+					<Column width="6rem">
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_Manager}"/>
+					</Column>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_ManagerName}"/>
+					</Column>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_Status}"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<Text text="{local>Year}"/>
+							<Text text="{local>Manager}"/>
+							<Text text="{local>ManagerName}"/>
+							<Select editable="false" forceSelection="false" selectedKey="{local>Status}"
+								items="{ path: 'local>/FixValListSet', filters: [{ path: 'FixValName', operator: 'EQ', value1: 'STATU' }] }" class="selectClass">
+								<core:Item key="{local>Id}" text="{local>Value}"/>
+							</Select>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</VBox>
+		<endButton>
+			<Button text="ok" press="onCloseDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

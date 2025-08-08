@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>Frag_Title_Selection}" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core" contentHeight="40%"
+		contentWidth="50%">
+		<VBox class="sapUiResponsiveMargin">
+			<Table id="idPdcPromotionYearSel" items="{local>/HrbpDepartmentSet}" mode="SingleSelectLeft" select="onPdcPromotionSelection">
+			<headerToolbar>
+				<OverflowToolbar>
+					<ToolbarSpacer/>
+					<CheckBox id="pdcYear" text="{i18n>PromotionYearCycle}" select="onPDCYearChange"/>
+				</OverflowToolbar>
+			</headerToolbar>				
+				<columns>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_Year}"/>
+					</Column>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_Department}"/>
+					</Column>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_DepartmentName}"/>
+					</Column>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_Manager}"/>
+					</Column>
+					<Column>
+						<Text wrapping="true" text="{i18n>Frag_ColumnText_ManagerName}"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<Text text="{local>Year}"/>
+							<Text text="{local>Orgeh}"/>
+							<Text text="{local>Stext}"/>
+							<Text text="{local>Manager}"/>
+							<Text text="{local>ManagerName}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</VBox>
+		<endButton>
+			<Button text="{i18n>Frag_ButtonText_Okay}" press="onClosePdcDialog" enabled="{local>/EnablePdcSelectionButton}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

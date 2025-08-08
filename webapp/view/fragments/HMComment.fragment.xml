@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog title="{i18n>Sec1_LabelText_HMComment}" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:core="sap.ui.core" contentHeight="16%"
+		contentWidth="35%">
+		<VBox class="sapUiResponsiveMargin">
+			<Label text="Enter the comment"/>
+			<TextArea width="100%" height="6rem" value="{local>/HMComment}" maxLength="255"/>
+		</VBox>
+		<endButton>
+			<Button text="{i18n>Frag_ButtonText_Okay}" press="onCloseCommentDialog"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>
